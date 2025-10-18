@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -27,8 +27,14 @@
             color: #FF6A00;
             border-bottom: 2px solid #FF6A00;
         }
-        section {
-            scroll-margin-top: 80px;
+        .slide {
+            min-height: calc(100vh - 74px); /* Full viewport height minus footer height */
+            display: flex; /* Will be toggled by JS */
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 1.5rem 8rem 1.5rem; /* Increased bottom padding */
+            position: relative;
         }
         .code-block {
             background-color: #1f2937;
@@ -38,6 +44,11 @@
             font-family: 'Courier New', Courier, monospace;
             white-space: pre-wrap;
             word-wrap: break-word;
+            font-size: 0.9em;
+        }
+        .quiz-option:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
         }
     </style>
 </head>
@@ -52,373 +63,654 @@
             </div>
             <nav class="hidden md:flex space-x-8">
                 <a href="#fase0" class="nav-link text-gray-300 hover:sena-orange transition-colors duration-300 pb-1">Inicio</a>
-                <a href="#fase1" class="nav-link text-gray-300 hover:sena-orange transition-colors duration-300 pb-1">Fase 1</a>
-                <a href="#fase2" class="nav-link text-gray-300 hover:sena-orange transition-colors duration-300 pb-1">Fase 2</a>
-                <a href="#fase3" class="nav-link text-gray-300 hover:sena-orange transition-colors duration-300 pb-1">Fase 3</a>
-                <a href="#fase4" class="nav-link text-gray-300 hover:sena-orange transition-colors duration-300 pb-1">Fase 4</a>
-                <a href="#fase5" class="nav-link text-gray-300 hover:sena-orange transition-colors duration-300 pb-1">Fase 5</a>
+                <a href="#fase1-1" class="nav-link text-gray-300 hover:sena-orange transition-colors duration-300 pb-1">Fase 1</a>
+                <a href="#fase2-1" class="nav-link text-gray-300 hover:sena-orange transition-colors duration-300 pb-1">Fase 2</a>
+                <a href="#fase3-1" class="nav-link text-gray-300 hover:sena-orange transition-colors duration-300 pb-1">Fase 3</a>
+                <a href="#fase4-1" class="nav-link text-gray-300 hover:sena-orange transition-colors duration-300 pb-1">Fase 4</a>
+                <a href="#fase5-1" class="nav-link text-gray-300 hover:sena-orange transition-colors duration-300 pb-1">Fase 5</a>
                 <a href="#fase6" class="nav-link text-gray-300 hover:sena-orange transition-colors duration-300 pb-1">Entrega</a>
             </nav>
         </div>
     </header>
 
-    <main class="pt-24">
+    <main class="pt-20"> <!-- Padding top to clear fixed header -->
         <!-- Fase 0: Bienvenida y Objetivo -->
-        <section id="fase0" class="container mx-auto px-6 py-20 text-center">
-            <h1 class="text-4xl md:text-6xl font-bold text-white mb-4">Sistema de Gestión de Control de Pagos y Facturación (SGCPF)</h1>
-            <h2 class="text-2xl md:text-3xl font-semibold gradient-text mb-8">Tu Proyecto Final de Excel - ¡Paso a Paso!</h2>
-            <p class="max-w-3xl mx-auto text-lg text-gray-400 mb-12">
-                Bienvenido, aprendiz. Esta guía interactiva te llevará de la mano para construir una herramienta poderosa en Excel que resuelve un problema real en las empresas: la pérdida de dinero por un mal control de facturación. ¡Vamos a transformar datos en decisiones!
-            </p>
-            <div class="bg-gray-800 p-8 rounded-xl shadow-2xl max-w-4xl mx-auto border border-gray-700">
-                <h3 class="text-2xl font-bold sena-orange mb-4 flex items-center justify-center"><i data-lucide="award" class="mr-3"></i>Objetivo del Proyecto</h3>
-                <p class="text-gray-300 text-left">
-                    Diseñar e implementar un sistema en Microsoft Excel para la empresa que apoyas, que permita gestionar eficientemente el ciclo de facturación y cobranza, asegurando un control total sobre los pagos (únicos y múltiples) y los saldos pendientes, con el fin de reducir a cero la pérdida de cobros y mejorar la toma de decisiones gerenciales.
+        <section id="fase0" class="slide text-center">
+            <div class="w-full max-w-4xl">
+                <h1 class="text-4xl md:text-6xl font-bold text-white mb-4">Sistema de Gestión de Control de Pagos y Facturación (SGCPF)</h1>
+                <h2 class="text-2xl md:text-3xl font-semibold gradient-text mb-8">Tu Proyecto Final de Excel - ¡Paso a Paso!</h2>
+                <p class="mx-auto text-lg text-gray-400 mb-12">
+                    Bienvenido, aprendiz. Esta guía interactiva te llevará de la mano para construir una herramienta poderosa en Excel que resuelve un problema real en las empresas. ¡Vamos a transformar datos en decisiones!
                 </p>
+                <div class="bg-gray-800 p-8 rounded-xl shadow-2xl mx-auto border border-gray-700">
+                    <h3 class="text-2xl font-bold sena-orange mb-4 flex items-center justify-center"><i data-lucide="award" class="mr-3"></i>Objetivo del Proyecto</h3>
+                    <p class="text-gray-300 text-left">
+                        Diseñar e implementar un sistema en Microsoft Excel que permita gestionar eficientemente el ciclo de facturación y cobranza, asegurando un control total sobre los pagos para reducir a cero la pérdida de cobros y mejorar la toma de decisiones.
+                    </p>
+                </div>
+            </div>
+            <div class="absolute bottom-10">
+                <a href="#fase1-1" class="bg-sena-orange text-white font-bold py-3 px-6 rounded-lg hover:bg-orange-700 transition duration-300 animate-bounce">
+                    ¡Empezar Ahora!
+                </a>
             </div>
         </section>
 
-        <!-- Separator -->
-        <div class="w-full h-1 bg-gray-800 my-12"></div>
-
-        <!-- Fase 1: Análisis y Planificación -->
-        <section id="fase1" class="container mx-auto px-6 py-16">
-            <h2 class="text-4xl font-bold text-center mb-12"><span class="gradient-text">Fase 1:</span> Análisis y Planificación (Días 1-3)</h2>
-            <div class="grid md:grid-cols-2 gap-12 items-center">
-                <div class="bg-gray-800 p-8 rounded-xl shadow-lg border border-gray-700">
-                    <h3 class="text-2xl font-bold sena-orange mb-4 flex items-center"><i data-lucide="search" class="mr-3"></i>El Primer Paso: Entender el Problema</h3>
-                    <p class="mb-4">No puedes construir una solución sin entender el problema real. Tu primera misión es ser un detective en tu empresa.</p>
-                    <h4 class="font-semibold text-white mb-2">Preguntas Clave que debes hacer:</h4>
-                    <ul class="list-disc list-inside space-y-2 text-gray-400">
-                        <li>¿Qué datos MÍNIMOS necesitamos de un <strong>Cliente</strong>? (Ej: NIT, Razón Social, Email, Teléfono).</li>
-                        <li>¿Qué datos MÍNIMOS necesitamos de una <strong>Factura</strong>? (Ej: N° Factura, Fecha, Cliente, Valor Total, Vencimiento).</li>
-                        <li>¿Qué datos MÍNIMOS necesitamos de un <strong>Pago</strong>? (Ej: N° Factura, Fecha Pago, Valor Pagado, Cuenta Bancaria).</li>
-                    </ul>
-                </div>
-                <div>
-                     <img src="https://placehold.co/600x400/1f2937/ff6a00?text=An%C3%A1lisis+de+Datos" alt="[Imagen de una persona analizando gráficos]" class="rounded-lg shadow-xl">
+        <!-- Fase 1.1: Análisis y Planificación -->
+        <section id="fase1-1" class="slide">
+             <div class="w-full max-w-5xl">
+                <h2 class="text-4xl font-bold text-center mb-10"><span class="gradient-text">Fase 1.1:</span> El Rol del Detective</h2>
+                <div class="grid md:grid-cols-2 gap-8 items-center mb-8">
+                    <div class="bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-700">
+                        <h3 class="text-2xl font-bold sena-orange mb-4 flex items-center"><i data-lucide="search" class="mr-3"></i>Tu Misión Principal</h3>
+                        <p class="mb-4">Antes de tocar Excel, debes entender el problema a fondo. Habla con los encargados y haz las preguntas correctas para definir la información MÍNIMA que necesitas.</p>
+                        <p class="text-gray-400">El objetivo es identificar las "entidades" o bases de datos principales de tu sistema.</p>
+                    </div>
+                     <div class="bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-700">
+                        <h3 class="text-2xl font-bold sena-orange mb-4">Las Preguntas Clave</h3>
+                        <ul class="list-disc list-inside space-y-2 text-gray-300">
+                            <li><strong class="text-white">CLIENTES:</strong> ¿Qué datos necesitamos para contactarlos y facturarles? (Ej: NIT, Razón Social, Email).</li>
+                            <li><strong class="text-white">FACTURAS:</strong> ¿Qué información identifica una factura y su valor? (Ej: N° Factura, Fecha, Valor).</li>
+                            <li><strong class="text-white">PAGOS:</strong> ¿Cómo sabemos qué factura se pagó, cuándo y dónde? (Ej: N° Factura, Fecha, Valor Pagado, Cuenta).</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
-            <div class="mt-12 bg-gray-800 p-8 rounded-xl shadow-lg border border-gray-700">
-                <h3 class="text-2xl font-bold sena-orange mb-4 flex items-center"><i data-lucide="database" class="mr-3"></i>Definiendo las "Entidades"</h3>
-                <p class="mb-4">Basado en tu investigación, queda claro que necesitamos 3 "bases de datos" (o tablas) principales. Estas son las entidades de nuestro sistema:</p>
-                <div class="grid sm:grid-cols-3 gap-6 text-center">
-                    <div class="bg-gray-700 p-6 rounded-lg">
-                        <i data-lucide="users" class="mx-auto h-10 w-10 sena-orange mb-2"></i>
-                        <h4 class="text-xl font-bold text-white">CLIENTES</h4>
-                    </div>
-                    <div class="bg-gray-700 p-6 rounded-lg">
-                        <i data-lucide="file-text" class="mx-auto h-10 w-10 sena-orange mb-2"></i>
-                        <h4 class="text-xl font-bold text-white">FACTURAS</h4>
-                    </div>
-                    <div class="bg-gray-700 p-6 rounded-lg">
-                        <i data-lucide="dollar-sign" class="mx-auto h-10 w-10 sena-orange mb-2"></i>
-                        <h4 class="text-xl font-bold text-white">PAGOS</h4>
+            <div class="absolute bottom-10 flex space-x-4">
+                <a href="#fase0" class="bg-gray-700 text-white font-bold py-2 px-4 rounded-lg hover:bg-gray-600 transition duration-300">Anterior</a>
+                <a href="#fase1-2" class="bg-sena-orange text-white font-bold py-2 px-4 rounded-lg hover:bg-orange-700 transition duration-300">Siguiente</a>
+            </div>
+        </section>
+        
+        <!-- Fase 1.2: Entidades -->
+        <section id="fase1-2" class="slide">
+            <div class="w-full max-w-5xl text-center">
+                <h2 class="text-4xl font-bold text-center mb-10"><span class="gradient-text">Fase 1.2:</span> Definiendo las Entidades</h2>
+                <p class="text-lg text-gray-400 mb-8">Al responder las preguntas anteriores, has definido las 3 columnas vertebrales de tu sistema:</p>
+                <div class="bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-700 inline-block">
+                    <div class="flex justify-around space-x-8">
+                         <div class="p-4 rounded-lg"><i data-lucide="users" class="mx-auto h-16 w-16 text-white"></i><p class="mt-2 text-xl font-bold">Clientes</p></div>
+                         <div class="p-4 rounded-lg"><i data-lucide="file-text" class="mx-auto h-16 w-16 text-white"></i><p class="mt-2 text-xl font-bold">Facturas</p></div>
+                         <div class="p-4 rounded-lg"><i data-lucide="dollar-sign" class="mx-auto h-16 w-16 text-white"></i><p class="mt-2 text-xl font-bold">Pagos</p></div>
                     </div>
                 </div>
-                 <p class="mt-6 text-sm text-gray-500 italic"><strong>Tip:</strong> Piensa en estas entidades como las carpetas donde organizarás toda la información de forma ordenada.</p>
+                 <p class="text-lg text-gray-400 mt-8 max-w-3xl mx-auto">Estas son las bases de datos que construiremos. Cada una tendrá su propia hoja en Excel para mantener todo organizado y limpio.</p>
+            </div>
+            <div class="absolute bottom-10 flex space-x-4">
+                <a href="#fase1-1" class="bg-gray-700 text-white font-bold py-2 px-4 rounded-lg hover:bg-gray-600 transition duration-300">Anterior</a>
+                <a href="#fase1-3" class="bg-sena-orange text-white font-bold py-2 px-4 rounded-lg hover:bg-orange-700 transition duration-300">Siguiente</a>
             </div>
         </section>
 
-        <!-- Separator -->
-        <div class="w-full h-1 bg-gray-800 my-12"></div>
-
-        <!-- Fase 2: Diseño del Sistema -->
-        <section id="fase2" class="container mx-auto px-6 py-16">
-            <h2 class="text-4xl font-bold text-center mb-12"><span class="gradient-text">Fase 2:</span> Diseño del Sistema (Días 4-5)</h2>
-            <p class="text-center max-w-3xl mx-auto mb-10">Ahora construiremos el esqueleto de nuestro sistema. La regla de oro: <strong>¡NUNCA mezcles todo en una sola hoja!</strong> La organización es la clave del éxito.</p>
-            
-            <div class="bg-gray-800 p-8 rounded-xl shadow-lg border border-gray-700">
-                <h3 class="text-2xl font-bold sena-orange mb-6 flex items-center"><i data-lucide="layout-template" class="mr-3"></i>Creando la Estructura en Excel</h3>
-                <div class="flex flex-col md:flex-row gap-8">
-                    <div class="flex-1">
-                        <h4 class="text-xl font-semibold text-white mb-4">Paso 1: Crea 5 Hojas de Cálculo</h4>
-                        <p class="text-gray-400 mb-4">Abre un libro de Excel en blanco y nombra 5 hojas de la siguiente manera:</p>
-                        <ul class="space-y-2">
-                            <li class="flex items-center"><i data-lucide="sheet" class="mr-2 sena-orange"></i><code class="bg-gray-700 px-2 py-1 rounded">BD_Clientes</code></li>
-                            <li class="flex items-center"><i data-lucide="sheet" class="mr-2 sena-orange"></i><code class="bg-gray-700 px-2 py-1 rounded">BD_Facturas</code></li>
-                            <li class="flex items-center"><i data-lucide="sheet" class="mr-2 sena-orange"></i><code class="bg-gray-700 px-2 py-1 rounded">BD_Pagos</code></li>
-                            <li class="flex items-center"><i data-lucide="edit" class="mr-2 text-white"></i><code class="bg-gray-700 px-2 py-1 rounded">Formularios</code> (La cabina del usuario)</li>
-                            <li class="flex items-center"><i data-lucide="bar-chart-2" class="mr-2 text-white"></i><code class="bg-gray-700 px-2 py-1 rounded">Dashboard</code> (El tablero del gerente)</li>
-                        </ul>
+        <!-- Fase 1.3: Punto de Control -->
+        <section id="fase1-3" class="slide">
+            <div class="w-full max-w-3xl">
+                <h2 class="text-4xl font-bold text-center mb-10"><span class="gradient-text">Fase 1.3:</span> Punto de Control</h2>
+                <div class="w-full bg-gray-800/50 p-6 rounded-lg border border-sena-orange backdrop-blur-sm text-left space-y-6">
+                    <!-- Pregunta 1 -->
+                    <div>
+                        <h4 class="text-lg font-bold text-white mb-2 flex items-center"><i data-lucide="check-circle" class="mr-2 sena-orange"></i>Pregunta 1 de 3</h4>
+                        <p class="text-gray-400 mb-3">¿Cuál es el objetivo principal de la Fase 1: Análisis y Planificación?</p>
+                        <div class="space-y-2" id="quiz1">
+                            <button onclick="checkAnswer(1, 'A')" class="quiz-option w-full text-left p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition">A) Empezar a escribir fórmulas en Excel.</button>
+                            <button onclick="checkAnswer(1, 'B')" class="quiz-option w-full text-left p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition">B) Entender el problema, hacer preguntas y definir las "entidades" del sistema.</button>
+                            <button onclick="checkAnswer(1, 'C')" class="quiz-option w-full text-left p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition">C) Diseñar el Dashboard final.</button>
+                        </div>
+                        <div id="feedback1" class="mt-3 p-2 rounded-lg text-white font-semibold text-center hidden"></div>
                     </div>
-                    <div class="flex-1">
-                        <img src="https://placehold.co/600x350/1f2937/ff6a00?text=Estructura+de+Hojas+en+Excel" alt="[Imagen mostrando las pestañas de las hojas de Excel]" class="rounded-lg shadow-xl">
+                     <!-- Pregunta 2 -->
+                    <div>
+                        <h4 class="text-lg font-bold text-white mb-2 flex items-center"><i data-lucide="check-circle" class="mr-2 sena-orange"></i>Pregunta 2 de 3</h4>
+                        <p class="text-gray-400 mb-3">¿Qué es una "entidad" en el contexto de este proyecto?</p>
+                        <div class="space-y-2" id="quiz2">
+                            <button onclick="checkAnswer(2, 'A')" class="quiz-option w-full text-left p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition">A) Un grupo principal de datos, como Clientes, Facturas o Pagos.</button>
+                            <button onclick="checkAnswer(2, 'B')" class="quiz-option w-full text-left p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition">B) Cada celda individual en la hoja de cálculo.</button>
+                            <button onclick="checkAnswer(2, 'C')" class="quiz-option w-full text-left p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition">C) Un gráfico en el dashboard.</button>
+                        </div>
+                        <div id="feedback2" class="mt-3 p-2 rounded-lg text-white font-semibold text-center hidden"></div>
                     </div>
-                </div>
-
-                <h4 class="text-xl font-semibold text-white mt-10 mb-4">Paso 2: ¡Convierte tus Datos en Tablas Inteligentes!</h4>
-                <p class="text-gray-400 mb-4">Este es el paso MÁS IMPORTANTE. En cada hoja "BD_", después de escribir los encabezados, selecciona el rango y ve a <code class="bg-gray-700 px-2 py-1 rounded">Insertar > Tabla</code>. Luego, en la pestaña "Diseño de Tabla", dales un nombre.</p>
-                
-                <div class="grid md:grid-cols-3 gap-6 mt-6">
-                    <!-- Tabla Clientes -->
-                    <div class="bg-gray-700 p-6 rounded-lg">
-                        <p class="font-bold text-white text-lg mb-2">Tabla: <code class="text-base">Tbl_Clientes</code></p>
-                        <p class="text-sm sena-orange mb-4">(en la hoja BD_Clientes)</p>
-                        <ul class="text-left space-y-1">
-                            <li><code class="bg-gray-800 px-2 rounded">ID_Cliente</code> (NIT/Cédula)</li>
-                            <li><code class="bg-gray-800 px-2 rounded">Razon_Social</code></li>
-                            <li><code class="bg-gray-800 px-2 rounded">Email</code></li>
-                            <li><code class="bg-gray-800 px-2 rounded">Telefono</code></li>
-                        </ul>
-                    </div>
-                    <!-- Tabla Facturas -->
-                    <div class="bg-gray-700 p-6 rounded-lg">
-                        <p class="font-bold text-white text-lg mb-2">Tabla: <code class="text-base">Tbl_Facturas</code></p>
-                        <p class="text-sm sena-orange mb-4">(en la hoja BD_Facturas)</p>
-                        <ul class="text-left space-y-1">
-                            <li><code class="bg-gray-800 px-2 rounded">ID_Factura</code> (N° Único)</li>
-                            <li><code class="bg-gray-800 px-2 rounded">ID_Cliente</code> (Relación)</li>
-                            <li><code class="bg-gray-800 px-2 rounded">Fecha_Factura</code></li>
-                            <li><code class="bg-gray-800 px-2 rounded">Valor_Total</code></li>
-                            <li><code class="bg-gray-800 px-2 rounded">Fecha_Vencimiento</code></li>
-                        </ul>
-                    </div>
-                    <!-- Tabla Pagos -->
-                    <div class="bg-gray-700 p-6 rounded-lg">
-                        <p class="font-bold text-white text-lg mb-2">Tabla: <code class="text-base">Tbl_Pagos</code></p>
-                        <p class="text-sm sena-orange mb-4">(en la hoja BD_Pagos)</p>
-                        <ul class="text-left space-y-1">
-                            <li><code class="bg-gray-800 px-2 rounded">ID_Pago</code> (Consecutivo)</li>
-                            <li><code class="bg-gray-800 px-2 rounded">ID_Factura</code> (Relación)</li>
-                            <li><code class="bg-gray-800 px-2 rounded">Fecha_Pago</code></li>
-                            <li><code class="bg-gray-800 px-2 rounded">Valor_Pagado</code></li>
-                            <li><code class="bg-gray-800 px-2 rounded">Cuenta_Bancaria</code></li>
-                        </ul>
+                     <!-- Pregunta 3 -->
+                    <div>
+                        <h4 class="text-lg font-bold text-white mb-2 flex items-center"><i data-lucide="check-circle" class="mr-2 sena-orange"></i>Pregunta 3 de 3</h4>
+                        <p class="text-gray-400 mb-3">¿Por qué es vital hacer preguntas ANTES de empezar a construir en Excel?</p>
+                        <div class="space-y-2" id="quiz3">
+                            <button onclick="checkAnswer(3, 'A')" class="quiz-option w-full text-left p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition">A) Porque demuestra que no sabemos usar el programa.</button>
+                            <button onclick="checkAnswer(3, 'B')" class="quiz-option w-full text-left p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition">B) Para perder tiempo antes de empezar el trabajo real.</button>
+                            <button onclick="checkAnswer(3, 'C')" class="quiz-option w-full text-left p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition">C) Para asegurar que la solución se ajuste al problema real y evitar rehacer el trabajo.</button>
+                        </div>
+                        <div id="feedback3" class="mt-3 p-2 rounded-lg text-white font-semibold text-center hidden"></div>
                     </div>
                 </div>
+            </div>
+            <div class="absolute bottom-10 flex space-x-4">
+                <a href="#fase1-2" class="bg-gray-700 text-white font-bold py-2 px-4 rounded-lg hover:bg-gray-600 transition duration-300">Anterior</a>
+                <a href="#fase2-1" class="bg-sena-orange text-white font-bold py-2 px-4 rounded-lg hover:bg-orange-700 transition duration-300">Siguiente</a>
             </div>
         </section>
 
-        <!-- Separator -->
-        <div class="w-full h-1 bg-gray-800 my-12"></div>
-
-        <!-- Fase 3: Desarrollo e Implementación -->
-        <section id="fase3" class="container mx-auto px-6 py-16">
-            <h2 class="text-4xl font-bold text-center mb-12"><span class="gradient-text">Fase 3:</span> Desarrollo e Implementación (Días 6-10)</h2>
-            <p class="text-center max-w-3xl mx-auto mb-10">¡Es hora de darle vida al sistema! Aquí es donde ocurre la magia: automatizaremos la entrada de datos, crearemos las fórmulas inteligentes y daremos alertas visuales.</p>
-
-            <!-- 3.1 Fórmulas Inteligentes -->
-            <div class="bg-gray-800 p-8 rounded-xl shadow-lg border border-gray-700 mb-12">
-                <h3 class="text-2xl font-bold sena-orange mb-6 flex items-center"><i data-lucide="function-square" class="mr-3"></i>3.1 El Cerebro del Sistema: Fórmulas de Control</h3>
-                <p class="mb-6">Ve a la hoja `BD_Facturas` y añade estas nuevas columnas a tu `Tbl_Facturas`. Estas fórmulas resolverán el problema de los pagos múltiples.</p>
-                
-                <div class="space-y-8">
-                    <div>
-                        <h4 class="text-xl font-semibold text-white mb-2">Columna: <code class="bg-gray-700 px-2 py-1 rounded">Total_Abonado</code></h4>
-                        <p class="mb-3 text-gray-400">Suma TODOS los pagos realizados a una misma factura.</p>
-                        <p class="code-block">=SUMAR.SI(Tbl_Pagos[ID_Factura]; [@ID_Factura]; Tbl_Pagos[Valor_Pagado])</p>
-                        <p class="mt-2 text-sm text-gray-500 italic"><strong>Traducción Humana:</strong> "Excel, ve a la tabla de Pagos y suma todos los valores pagados que correspondan a la factura de esta fila."</p>
+        <!-- Fase 2.1: El Esqueleto en Excel -->
+        <section id="fase2-1" class="slide">
+            <div class="w-full max-w-5xl">
+                <h2 class="text-4xl font-bold text-center mb-10"><span class="gradient-text">Fase 2.1:</span> El Esqueleto en Excel</h2>
+                 <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div class="bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-700">
+                        <h3 class="text-2xl font-bold sena-orange mb-4">La Regla de Oro</h3>
+                        <p class="text-4xl font-extrabold text-white">¡NUNCA MEZCLES TODO EN UNA SOLA HOJA!</p>
+                        <p class="text-gray-400 mt-4">Un sistema organizado separa los datos de la interfaz. Crearemos hojas específicas para cada entidad. Esto evita que se borren datos por error y mantiene todo ordenado.</p>
                     </div>
+                     <div class="bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-700">
+                        <h3 class="text-2xl font-bold sena-orange mb-4">Estructura de Hojas</h3>
+                        <p class="mb-4">Abre un libro de Excel y crea estas 5 hojas:</p>
+                        <ul class="space-y-2 text-lg">
+                            <li class="flex items-center"><i data-lucide="database" class="mr-3 text-sena-orange"></i><code class="bg-gray-700 px-2 py-1 rounded">BD_Clientes</code></li>
+                            <li class="flex items-center"><i data-lucide="database" class="mr-3 text-sena-orange"></i><code class="bg-gray-700 px-2 py-1 rounded">BD_Facturas</code></li>
+                            <li class="flex items-center"><i data-lucide="database" class="mr-3 text-sena-orange"></i><code class="bg-gray-700 px-2 py-1 rounded">BD_Pagos</code></li>
+                            <li class="flex items-center"><i data-lucide="edit" class="mr-3 text-sena-orange"></i><code class="bg-gray-700 px-2 py-1 rounded">Formularios</code></li>
+                            <li class="flex items-center"><i data-lucide="layout-dashboard" class="mr-3 text-sena-orange"></i><code class="bg-gray-700 px-2 py-1 rounded">Dashboard</code></li>
+                        </ul>
+                     </div>
+                </div>
+            </div>
+            <div class="absolute bottom-10 flex space-x-4">
+                <a href="#fase1-3" class="bg-gray-700 text-white font-bold py-2 px-4 rounded-lg hover:bg-gray-600 transition duration-300">Anterior</a>
+                <a href="#fase2-2" class="bg-sena-orange text-white font-bold py-2 px-4 rounded-lg hover:bg-orange-700 transition duration-300">Siguiente</a>
+            </div>
+        </section>
 
+        <!-- Fase 2.2: Tablas Inteligentes -->
+        <section id="fase2-2" class="slide">
+            <div class="w-full max-w-5xl">
+                <h2 class="text-4xl font-bold text-center mb-10"><span class="gradient-text">Fase 2.2:</span> Tablas Inteligentes</h2>
+                 <div class="bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-700">
+                    <h3 class="text-xl font-semibold text-white mb-4">Paso Clave: ¡Usa Tablas de Excel!</h3>
+                    <p class="text-gray-400 mb-4">En cada hoja `BD_`, después de escribir los encabezados, selecciona el rango y presiona <code class="bg-gray-700 px-2 py-1 rounded">Ctrl + T</code> (o ve a Insertar > Tabla). Esto convierte tus datos en una "Tabla Inteligente", lo cual es CRUCIAL para que las fórmulas se auto-expandan al añadir nuevos registros.</p>
+                    <img src="https://placehold.co/800x250/1f2937/ff6a00?text=Ejemplo+de+Tabla+BD_Facturas+con+sus+columnas" alt="" class="rounded-lg shadow-xl mx-auto">
+                </div>
+            </div>
+             <div class="absolute bottom-10 flex space-x-4">
+                <a href="#fase2-1" class="bg-gray-700 text-white font-bold py-2 px-4 rounded-lg hover:bg-gray-600 transition duration-300">Anterior</a>
+                <a href="#fase2-3" class="bg-sena-orange text-white font-bold py-2 px-4 rounded-lg hover:bg-orange-700 transition duration-300">Siguiente</a>
+            </div>
+        </section>
+        
+        <!-- Fase 2.3: Punto de Control -->
+        <section id="fase2-3" class="slide">
+            <div class="w-full max-w-3xl">
+                <h2 class="text-4xl font-bold text-center mb-10"><span class="gradient-text">Fase 2.3:</span> Punto de Control</h2>
+                <div class="w-full bg-gray-800/50 p-6 rounded-lg border border-sena-orange backdrop-blur-sm text-left space-y-6">
+                    <!-- Pregunta 4 -->
                     <div>
-                        <h4 class="text-xl font-semibold text-white mb-2">Columna: <code class="bg-gray-700 px-2 py-1 rounded">Saldo_Pendiente</code></h4>
-                        <p class="mb-3 text-gray-400">Calcula en tiempo real cuánto falta por pagar.</p>
-                        <p class="code-block">=[@Valor_Total] - [@Total_Abonado]</p>
+                        <h4 class="text-lg font-bold text-white mb-2 flex items-center"><i data-lucide="check-circle" class="mr-2 sena-orange"></i>Pregunta 1 de 3</h4>
+                        <p class="text-gray-400 mb-3">¿Por qué es fundamental usar el formato "Tabla" de Excel (Ctrl+T)?</p>
+                        <div class="space-y-2" id="quiz4">
+                            <button onclick="checkAnswer(4, 'A')" class="quiz-option w-full text-left p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition">A) Porque hace que la hoja de cálculo se vea más colorida.</button>
+                            <button onclick="checkAnswer(4, 'B')" class="quiz-option w-full text-left p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition">B) Porque permite que las fórmulas se auto-completen y los rangos se expandan solos.</button>
+                            <button onclick="checkAnswer(4, 'C')" class="quiz-option w-full text-left p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition">C) Porque es la única forma de poder escribir texto en las celdas.</button>
+                        </div>
+                        <div id="feedback4" class="mt-3 p-2 rounded-lg text-white font-semibold text-center hidden"></div>
                     </div>
-
+                     <!-- Pregunta 5 -->
                     <div>
-                        <h4 class="text-xl font-semibold text-white mb-2">Columna: <code class="bg-gray-700 px-2 py-1 rounded">Estado</code></h4>
-                        <p class="mb-3 text-gray-400">Clasifica automáticamente cada factura. ¡Esta es la más importante!</p>
-                        <p class="code-block">=SI([@Saldo_Pendiente]&lt;=0; "Pagada"; SI(HOY()&gt;[@Fecha_Vencimiento]; "Vencida"; "Pendiente"))</p>
-                        <p class="mt-2 text-sm text-gray-500 italic"><strong>Traducción Humana:</strong> "Si el saldo es cero o menos, la factura está 'Pagada'. Si no, si hoy ya pasó la fecha de vencimiento, está 'Vencida'. De lo contrario, sigue 'Pendiente'."</p>
+                        <h4 class="text-lg font-bold text-white mb-2 flex items-center"><i data-lucide="check-circle" class="mr-2 sena-orange"></i>Pregunta 2 de 3</h4>
+                        <p class="text-gray-400 mb-3">¿Cuál es la "Regla de Oro" mencionada en esta fase?</p>
+                        <div class="space-y-2" id="quiz5">
+                             <button onclick="checkAnswer(5, 'A')" class="quiz-option w-full text-left p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition">A) Usar siempre el color naranja del SENA.</button>
+                             <button onclick="checkAnswer(5, 'B')" class="quiz-option w-full text-left p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition">B) Nunca mezclar todos los datos en una sola hoja.</button>
+                             <button onclick="checkAnswer(5, 'C')" class="quiz-option w-full text-left p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition">C) Guardar el archivo cada 5 minutos.</button>
+                        </div>
+                        <div id="feedback5" class="mt-3 p-2 rounded-lg text-white font-semibold text-center hidden"></div>
+                    </div>
+                     <!-- Pregunta 6 -->
+                    <div>
+                        <h4 class="text-lg font-bold text-white mb-2 flex items-center"><i data-lucide="check-circle" class="mr-2 sena-orange"></i>Pregunta 3 de 3</h4>
+                        <p class="text-gray-400 mb-3">¿Cuál de estas hojas NO es parte de la estructura recomendada para el sistema?</p>
+                        <div class="space-y-2" id="quiz6">
+                            <button onclick="checkAnswer(6, 'A')" class="quiz-option w-full text-left p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition">A) `Dashboard`</button>
+                            <button onclick="checkAnswer(6, 'B')" class="quiz-option w-full text-left p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition">B) `BD_Proveedores`</button>
+                            <button onclick="checkAnswer(6, 'C')" class="quiz-option w-full text-left p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition">C) `BD_Facturas`</button>
+                        </div>
+                        <div id="feedback6" class="mt-3 p-2 rounded-lg text-white font-semibold text-center hidden"></div>
                     </div>
                 </div>
             </div>
+            <div class="absolute bottom-10 flex space-x-4">
+                <a href="#fase2-2" class="bg-gray-700 text-white font-bold py-2 px-4 rounded-lg hover:bg-gray-600 transition duration-300">Anterior</a>
+                <a href="#fase3-1" class="bg-sena-orange text-white font-bold py-2 px-4 rounded-lg hover:bg-orange-700 transition duration-300">Siguiente</a>
+            </div>
+        </section>
 
-            <!-- 3.2 Formularios con Macros -->
-            <div class="bg-gray-800 p-8 rounded-xl shadow-lg border border-gray-700">
-                <h3 class="text-2xl font-bold sena-orange mb-6 flex items-center"><i data-lucide="mouse-pointer-click" class="mr-3"></i>3.2 Formularios con Macros: A Prueba de Errores</h3>
-                <p class="mb-6">El usuario final no debe tocar las bases de datos. Crearemos un formulario simple en la hoja `Formularios` y usaremos el "Grabador de Macros" para automatizar el registro.</p>
-                
-                <div class="grid md:grid-cols-2 gap-8 items-start">
+        <!-- Fase 3.1: El Cerebro del Sistema -->
+        <section id="fase3-1" class="slide">
+            <div class="w-full max-w-5xl">
+                <h2 class="text-4xl font-bold text-center mb-10"><span class="gradient-text">Fase 3.1:</span> El Cerebro del Sistema</h2>
+                 <div class="bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-700">
+                    <h3 class="text-2xl font-bold sena-orange mb-4">Las Fórmulas Clave</h3>
+                    <p class="text-gray-400 mb-4">Ahora vamos a darle inteligencia al sistema. Ve a tu `Tbl_Facturas` y añade estas nuevas columnas. Ellas harán todo el trabajo pesado.</p>
+                    <p class="font-semibold text-white mt-4">1. Columna `Total_Abonado`:</p>
+                    <p class="code-block">=SUMAR.SI(Tbl_Pagos[ID_Factura]; [@ID_Factura]; Tbl_Pagos[Valor_Pagado])</p>
+                    <p class="font-semibold text-white mt-4">2. Columna `Saldo_Pendiente`:</p>
+                    <p class="code-block">=[@Valor_Total] - [@Total_Abonado]</p>
+                    <p class="font-semibold text-white mt-4">3. Columna `Estado`:</p>
+                    <p class="code-block">=SI([@Saldo_Pendiente]&lt;=0; "Pagada"; SI(HOY()&gt;[@Fecha_Vencimiento]; "Vencida"; "Pendiente"))</p>
+                 </div>
+            </div>
+            <div class="absolute bottom-10 flex space-x-4">
+                <a href="#fase2-3" class="bg-gray-700 text-white font-bold py-2 px-4 rounded-lg hover:bg-gray-600 transition duration-300">Anterior</a>
+                <a href="#fase3-2" class="bg-sena-orange text-white font-bold py-2 px-4 rounded-lg hover:bg-orange-700 transition duration-300">Siguiente</a>
+            </div>
+        </section>
+
+        <!-- Fase 3.2: La Interfaz y el Control -->
+        <section id="fase3-2" class="slide">
+             <div class="w-full max-w-5xl">
+                <h2 class="text-4xl font-bold text-center mb-10"><span class="gradient-text">Fase 3.2:</span> La Interfaz y el Control</h2>
+                <div class="bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-700 h-full">
+                    <h3 class="text-2xl font-bold sena-orange mb-4">Automatización con Macros</h3>
+                    <p class="text-gray-400 mb-4">Para evitar que los usuarios dañen las bases de datos, crearemos una interfaz amigable en la hoja `Formularios`. Usaremos el <strong>Grabador de Macros</strong> para crear botones que copien y peguen los datos de forma segura.</p>
+                    <ol class="list-decimal list-inside space-y-2 text-gray-400 text-sm">
+                        <li>Ve a la pestaña <strong>Programador</strong> (si no la ves, actívala en las opciones de Excel).</li>
+                        <li>Clic en <strong>"Grabar macro"</strong>.</li>
+                        <li>Realiza los pasos de copiar (del formulario) y pegar (en la tabla BD) manualmente.</li>
+                        <li>Clic en <strong>"Detener grabación"</strong>.</li>
+                        <li>Inserta una forma (botón) y asígnale la macro que acabas de grabar.</li>
+                    </ol>
+                </div>
+            </div>
+             <div class="absolute bottom-10 flex space-x-4">
+                <a href="#fase3-1" class="bg-gray-700 text-white font-bold py-2 px-4 rounded-lg hover:bg-gray-600 transition duration-300">Anterior</a>
+                <a href="#fase3-3" class="bg-sena-orange text-white font-bold py-2 px-4 rounded-lg hover:bg-orange-700 transition duration-300">Siguiente</a>
+            </div>
+        </section>
+        
+        <!-- Fase 3.3: Punto de Control -->
+        <section id="fase3-3" class="slide">
+            <div class="w-full max-w-3xl">
+                <h2 class="text-4xl font-bold text-center mb-10"><span class="gradient-text">Fase 3.3:</span> Punto de Control</h2>
+                <div class="w-full bg-gray-800/50 p-6 rounded-lg border border-sena-orange backdrop-blur-sm text-left space-y-6">
+                    <!-- Pregunta 7 -->
                     <div>
-                        <h4 class="text-xl font-semibold text-white mb-4">Guía Rápida para Grabar tu Macro `RegistrarPago`:</h4>
-                        <ol class="list-decimal list-inside space-y-3 text-gray-400">
-                            <li>Ve a la pestaña <strong>Programador</strong> (si no la ves, actívala en Archivo > Opciones).</li>
-                            <li>Haz clic en <strong>"Grabar macro"</strong>. Dale un nombre, ej: `RegistrarPago`.</li>
-                            <li><strong>Mientras graba</strong>, realiza estos pasos manualmente:
-                                <ul class="list-disc list-inside ml-6 mt-2 text-gray-500">
-                                    <li>Ve a `BD_Pagos` e inserta una fila nueva arriba.</li>
-                                    <li>Vuelve a `Formularios`, copia el dato del ID Factura.</li>
-                                    <li>Ve a `BD_Pagos` y pégalo (como valor) en la celda correspondiente de la fila nueva.</li>
-                                    <li>Repite para Fecha, Valor y Cuenta.</li>
-                                    <li>Vuelve a `Formularios` y borra los datos que ingresaste para limpiar el formulario.</li>
-                                </ul>
-                            </li>
-                            <li>Haz clic en <strong>"Detener grabación"</strong>.</li>
-                            <li>Inserta un botón (Insertar > Formas), haz clic derecho y <strong>"Asignar macro"</strong> a `RegistrarPago`.</li>
+                        <h4 class="text-lg font-bold text-white mb-2 flex items-center"><i data-lucide="check-circle" class="mr-2 sena-orange"></i>Pregunta 1 de 3</h4>
+                        <p class="text-gray-400 mb-3">La fórmula `SUMAR.SI(...)` es la solución al problema principal. ¿Qué hace exactamente?</p>
+                        <div class="space-y-2" id="quiz7">
+                            <button onclick="checkAnswer(7, 'A')" class="quiz-option w-full text-left p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition">A) Suma el valor de todas las facturas de la empresa.</button>
+                            <button onclick="checkAnswer(7, 'B')" class="quiz-option w-full text-left p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition">B) Busca y suma TODOS los abonos de UNA factura específica.</button>
+                            <button onclick="checkAnswer(7, 'C')" class="quiz-option w-full text-left p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition">C) Calcula cuántos pagos se han recibido en el día.</button>
+                        </div>
+                        <div id="feedback7" class="mt-3 p-2 rounded-lg text-white font-semibold text-center hidden"></div>
+                    </div>
+                     <!-- Pregunta 8 -->
+                    <div>
+                        <h4 class="text-lg font-bold text-white mb-2 flex items-center"><i data-lucide="check-circle" class="mr-2 sena-orange"></i>Pregunta 2 de 3</h4>
+                        <p class="text-gray-400 mb-3">¿Cuál es el principal propósito de usar una Macro para el registro de datos?</p>
+                        <div class="space-y-2" id="quiz8">
+                             <button onclick="checkAnswer(8, 'A')" class="quiz-option w-full text-left p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition">A) Para que el archivo de Excel sea más pesado.</button>
+                             <button onclick="checkAnswer(8, 'B')" class="quiz-option w-full text-left p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition">B) Para hacer el proceso más complicado para el usuario.</button>
+                             <button onclick="checkAnswer(8, 'C')" class="quiz-option w-full text-left p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition">C) Para evitar que los usuarios modifiquen o borren datos importantes por error.</button>
+                        </div>
+                        <div id="feedback8" class="mt-3 p-2 rounded-lg text-white font-semibold text-center hidden"></div>
+                    </div>
+                     <!-- Pregunta 9 -->
+                    <div>
+                        <h4 class="text-lg font-bold text-white mb-2 flex items-center"><i data-lucide="check-circle" class="mr-2 sena-orange"></i>Pregunta 3 de 3</h4>
+                        <p class="text-gray-400 mb-3">La fórmula `=SI(HOY()&gt;[@Fecha_Vencimiento], "Vencida", ...)` verifica si:</p>
+                        <div class="space-y-2" id="quiz9">
+                            <button onclick="checkAnswer(9, 'A')" class="quiz-option w-full text-left p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition">A) La fecha de hoy ha superado la fecha de vencimiento de la factura.</button>
+                            <button onclick="checkAnswer(9, 'B')" class="quiz-option w-full text-left p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition">B) La factura se pagó hoy.</button>
+                            <button onclick="checkAnswer(9, 'C')" class="quiz-option w-full text-left p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition">C) La fecha de vencimiento es el día de mañana.</button>
+                        </div>
+                        <div id="feedback9" class="mt-3 p-2 rounded-lg text-white font-semibold text-center hidden"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="absolute bottom-10 flex space-x-4">
+                <a href="#fase3-2" class="bg-gray-700 text-white font-bold py-2 px-4 rounded-lg hover:bg-gray-600 transition duration-300">Anterior</a>
+                <a href="#fase4-1" class="bg-sena-orange text-white font-bold py-2 px-4 rounded-lg hover:bg-orange-700 transition duration-300">Siguiente</a>
+            </div>
+        </section>
+
+        <!-- Fase 4.1: El Dashboard Gerencial -->
+        <section id="fase4-1" class="slide">
+            <div class="w-full max-w-5xl">
+                <h2 class="text-4xl font-bold text-center mb-10"><span class="gradient-text">Fase 4.1:</span> El Dashboard Gerencial</h2>
+                <p class="text-center text-lg max-w-3xl mx-auto mb-8">¡Aquí todo cobra sentido! El Dashboard es la vista de 30,000 pies de altura que le permite al gerente tomar decisiones rápidas y basadas en datos. No es para ingresar datos, es para entenderlos.</p>
+                 <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-700"><h3 class="text-xl font-bold sena-orange mb-2">1. KPIs (Indicadores)</h3><p>Son los "signos vitales" de la cartera. Usa fórmulas como `SUMA` y `SUMAR.SI` para mostrar números grandes y claros: Cartera Total, Cartera Vencida, Recaudo del Mes.</p></div>
+                    <div class="bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-700"><h3 class="text-xl font-bold sena-orange mb-2">2. Tablas Dinámicas</h3><p>Son la herramienta más poderosa para resumir datos. Úsalas para crear rankings automáticos como el "Top 5 de Clientes Deudores" o un resumen de cartera por estado.</p></div>
+                    <div class="bg-gray-800 p-6 rounded-xl shadow-lg border border-gray-700"><h3 class="text-xl font-bold sena-orange mb-2">3. Gráficos</h3><p>Una imagen vale más que mil números. Inserta gráficos de barras o circulares basados en tus tablas dinámicas. Son mucho más fáciles de interpretar rápidamente.</p></div>
+                </div>
+            </div>
+            <div class="absolute bottom-10 flex space-x-4">
+                <a href="#fase3-3" class="bg-gray-700 text-white font-bold py-2 px-4 rounded-lg hover:bg-gray-600 transition duration-300">Anterior</a>
+                <a href="#fase4-2" class="bg-sena-orange text-white font-bold py-2 px-4 rounded-lg hover:bg-orange-700 transition duration-300">Siguiente</a>
+            </div>
+        </section>
+
+        <!-- Fase 4.2: Visualizando el Éxito -->
+        <section id="fase4-2" class="slide">
+            <div class="w-full max-w-5xl">
+                <h2 class="text-4xl font-bold text-center mb-10"><span class="gradient-text">Fase 4.2:</span> Visualizando el Éxito</h2>
+                <p class="text-center text-lg max-w-3xl mx-auto mb-8">Un buen Dashboard debe responder las preguntas más importantes del negocio de un solo vistazo.</p>
+                <img src="https://placehold.co/900x400/1f2937/ff6a00?text=Ejemplo+de+un+Dashboard+Final+con+KPIs+y+Gráficos" alt="" class="rounded-lg shadow-xl mx-auto">
+            </div>
+            <div class="absolute bottom-10 flex space-x-4">
+                <a href="#fase4-1" class="bg-gray-700 text-white font-bold py-2 px-4 rounded-lg hover:bg-gray-600 transition duration-300">Anterior</a>
+                <a href="#fase4-3" class="bg-sena-orange text-white font-bold py-2 px-4 rounded-lg hover:bg-orange-700 transition duration-300">Siguiente</a>
+            </div>
+        </section>
+
+        <!-- Fase 4.3: Punto de Control -->
+        <section id="fase4-3" class="slide">
+            <div class="w-full max-w-3xl">
+                <h2 class="text-4xl font-bold text-center mb-10"><span class="gradient-text">Fase 4.3:</span> Punto de Control</h2>
+                <div class="w-full bg-gray-800/50 p-6 rounded-lg border border-sena-orange backdrop-blur-sm text-left space-y-6">
+                    <!-- Pregunta 10 -->
+                    <div>
+                        <h4 class="text-lg font-bold text-white mb-2 flex items-center"><i data-lucide="check-circle" class="mr-2 sena-orange"></i>Pregunta 1 de 3</h4>
+                        <p class="text-gray-400 mb-3">¿Cuál es el propósito principal de un Dashboard?</p>
+                        <div class="space-y-2" id="quiz10">
+                            <button onclick="checkAnswer(10, 'A')" class="quiz-option w-full text-left p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition">A) Para que el archivo de Excel se vea bonito.</button>
+                            <button onclick="checkAnswer(10, 'B')" class="quiz-option w-full text-left p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition">B) Para registrar los nuevos pagos y facturas del día a día.</button>
+                            <button onclick="checkAnswer(10, 'C')" class="quiz-option w-full text-left p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition">C) Para transformar datos en información visual y resumida para la toma de decisiones.</button>
+                        </div>
+                        <div id="feedback10" class="mt-3 p-2 rounded-lg text-white font-semibold text-center hidden"></div>
+                    </div>
+                     <!-- Pregunta 11 -->
+                    <div>
+                        <h4 class="text-lg font-bold text-white mb-2 flex items-center"><i data-lucide="check-circle" class="mr-2 sena-orange"></i>Pregunta 2 de 3</h4>
+                        <p class="text-gray-400 mb-3">¿Qué es un KPI?</p>
+                        <div class="space-y-2" id="quiz11">
+                             <button onclick="checkAnswer(11, 'A')" class="quiz-option w-full text-left p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition">A) Un tipo de gráfico circular.</button>
+                             <button onclick="checkAnswer(11, 'B')" class="quiz-option w-full text-left p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition">B) Un Indicador Clave de Rendimiento (Key Performance Indicator), una métrica vital.</button>
+                             <button onclick="checkAnswer(11, 'C')" class="quiz-option w-full text-left p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition">C) Un error en una fórmula de Excel.</button>
+                        </div>
+                        <div id="feedback11" class="mt-3 p-2 rounded-lg text-white font-semibold text-center hidden"></div>
+                    </div>
+                     <!-- Pregunta 12 -->
+                    <div>
+                        <h4 class="text-lg font-bold text-white mb-2 flex items-center"><i data-lucide="check-circle" class="mr-2 sena-orange"></i>Pregunta 3 de 3</h4>
+                        <p class="text-gray-400 mb-3">¿Cuál es la mejor herramienta de Excel para crear un resumen de "Top 5 Clientes Deudores"?</p>
+                        <div class="space-y-2" id="quiz12">
+                            <button onclick="checkAnswer(12, 'A')" class="quiz-option w-full text-left p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition">A) Una Tabla Dinámica.</button>
+                            <button onclick="checkAnswer(12, 'B')" class="quiz-option w-full text-left p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition">B) La función `BUSCARV`.</button>
+                            <button onclick="checkAnswer(12, 'C')" class="quiz-option w-full text-left p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition">C) El formato condicional.</button>
+                        </div>
+                        <div id="feedback12" class="mt-3 p-2 rounded-lg text-white font-semibold text-center hidden"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="absolute bottom-10 flex space-x-4">
+                <a href="#fase4-2" class="bg-gray-700 text-white font-bold py-2 px-4 rounded-lg hover:bg-gray-600 transition duration-300">Anterior</a>
+                <a href="#fase5-1" class="bg-sena-orange text-white font-bold py-2 px-4 rounded-lg hover:bg-orange-700 transition duration-300">Siguiente</a>
+            </div>
+        </section>
+
+        <!-- Fase 5.1: Documentación y Entregables -->
+        <section id="fase5-1" class="slide">
+             <div class="w-full max-w-5xl">
+                <h2 class="text-4xl font-bold text-center mb-10"><span class="gradient-text">Fase 5.1:</span> Documentación y Entregables</h2>
+                <p class="text-center text-lg max-w-3xl mx-auto mb-8">Un gran proyecto necesita una gran presentación. No basta con hacer una buena herramienta, hay que saber "venderla" y explicar su valor.</p>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-gray-800 p-8 rounded-xl shadow-lg border border-gray-700">
+                        <h3 class="text-2xl font-bold sena-orange mb-4"><i data-lucide="file-check-2" class="inline-block mr-2"></i>Documento del Proyecto</h3>
+                        <p>Es la memoria técnica de tu trabajo. Debe incluir:</p>
+                        <ul class="list-disc list-inside space-y-1 text-gray-400 mt-2">
+                            <li>Introducción (Problema)</li>
+                            <li>Objetivos</li>
+                            <li>Diseño (Tablas y relaciones)</li>
+                            <li>Implementación (Fórmulas, Macros)</li>
+                            <li>Resultados (El Dashboard)</li>
+                            <li>Conclusiones (Impacto)</li>
+                        </ul>
+                    </div>
+                    <div class="bg-gray-800 p-8 rounded-xl shadow-lg border border-gray-700">
+                        <h3 class="text-2xl font-bold sena-orange mb-4"><i data-lucide="presentation" class="inline-block mr-2"></i>Diapositivas</h3>
+                        <p>Es tu resumen ejecutivo. Debe ser visual, directo y de alto impacto. Céntrate en contar una historia:</p>
+                        <ol class="list-decimal list-inside space-y-1 text-gray-400 mt-2">
+                            <li>Este era el problema (dolor).</li>
+                            <li>Esta es mi solución (herramienta).</li>
+                            <li>Este es el resultado (impacto).</li>
                         </ol>
                     </div>
+                </div>
+            </div>
+            <div class="absolute bottom-10 flex space-x-4">
+                <a href="#fase4-3" class="bg-gray-700 text-white font-bold py-2 px-4 rounded-lg hover:bg-gray-600 transition duration-300">Anterior</a>
+                <a href="#fase5-2" class="bg-sena-orange text-white font-bold py-2 px-4 rounded-lg hover:bg-orange-700 transition duration-300">Siguiente</a>
+            </div>
+        </section>
+
+        <!-- Fase 5.2: Comunicando el Valor -->
+        <section id="fase5-2" class="slide">
+            <div class="w-full max-w-5xl">
+                <h2 class="text-4xl font-bold text-center mb-10"><span class="gradient-text">Fase 5.2:</span> Comunicando el Valor</h2>
+                <p class="text-center text-lg max-w-3xl mx-auto mb-8">Recuerda: no estás presentando "un Excel", estás presentando una <strong>solución a un problema de negocio.</strong> El valor de tu proyecto se mide en tiempo ahorrado, dinero recuperado y mejores decisiones.</p>
+                <img src="https://placehold.co/800x300/1f2937/ff6a00?text=Problema+->+Solución+->+Impacto" alt="" class="rounded-lg shadow-xl mx-auto">
+            </div>
+            <div class="absolute bottom-10 flex space-x-4">
+                <a href="#fase5-1" class="bg-gray-700 text-white font-bold py-2 px-4 rounded-lg hover:bg-gray-600 transition duration-300">Anterior</a>
+                <a href="#fase5-3" class="bg-sena-orange text-white font-bold py-2 px-4 rounded-lg hover:bg-orange-700 transition duration-300">Siguiente</a>
+            </div>
+        </section>
+        
+        <!-- Fase 5.3: Punto de Control -->
+        <section id="fase5-3" class="slide">
+            <div class="w-full max-w-3xl">
+                <h2 class="text-4xl font-bold text-center mb-10"><span class="gradient-text">Fase 5.3:</span> Punto de Control</h2>
+                <div class="w-full bg-gray-800/50 p-6 rounded-lg border border-sena-orange backdrop-blur-sm text-left space-y-6">
+                    <!-- Pregunta 13 -->
                     <div>
-                        <img src="https://placehold.co/600x450/1f2937/ff6a00?text=Dise%C3%B1o+del+Formulario" alt="[Imagen de un formulario simple en Excel para registrar pagos]" class="rounded-lg shadow-xl">
-                        <p class="mt-4 text-center text-sm text-gray-500">Repite este proceso para registrar Clientes y Facturas.</p>
+                        <h4 class="text-lg font-bold text-white mb-2 flex items-center"><i data-lucide="check-circle" class="mr-2 sena-orange"></i>Pregunta 1 de 3</h4>
+                        <p class="text-gray-400 mb-3">Al presentar tu proyecto, ¿en qué deberías enfocarte más?</p>
+                        <div class="space-y-2" id="quiz13">
+                            <button onclick="checkAnswer(13, 'A')" class="quiz-option w-full text-left p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition">A) En explicar cada una de las 100 facturas de prueba que ingresaste.</button>
+                            <button onclick="checkAnswer(13, 'B')" class="quiz-option w-full text-left p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition">B) En el VALOR que tu sistema le aporta a la empresa: cómo ahorra tiempo y dinero.</button>
+                            <button onclick="checkAnswer(13, 'C')" class="quiz-option w-full text-left p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition">C) En demostrar que sabes usar todos los botones y menús de Excel.</button>
+                        </div>
+                        <div id="feedback13" class="mt-3 p-2 rounded-lg text-white font-semibold text-center hidden"></div>
+                    </div>
+                     <!-- Pregunta 14 -->
+                    <div>
+                        <h4 class="text-lg font-bold text-white mb-2 flex items-center"><i data-lucide="check-circle" class="mr-2 sena-orange"></i>Pregunta 2 de 3</h4>
+                        <p class="text-gray-400 mb-3">¿Cuál es la diferencia principal entre el Documento del Proyecto y las Diapositivas?</p>
+                        <div class="space-y-2" id="quiz14">
+                             <button onclick="checkAnswer(14, 'A')" class="quiz-option w-full text-left p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition">A) El documento es un informe técnico detallado; las diapositivas son un resumen visual de alto impacto.</button>
+                             <button onclick="checkAnswer(14, 'B')" class="quiz-option w-full text-left p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition">B) No hay ninguna diferencia, se puede entregar cualquiera de los dos.</button>
+                             <button onclick="checkAnswer(14, 'C')" class="quiz-option w-full text-left p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition">C) El documento se hace en Word y las diapositivas en Excel.</button>
+                        </div>
+                        <div id="feedback14" class="mt-3 p-2 rounded-lg text-white font-semibold text-center hidden"></div>
+                    </div>
+                     <!-- Pregunta 15 -->
+                    <div>
+                        <h4 class="text-lg font-bold text-white mb-2 flex items-center"><i data-lucide="check-circle" class="mr-2 sena-orange"></i>Pregunta 3 de 3</h4>
+                        <p class="text-gray-400 mb-3">Al final de tu presentación, ¿qué pregunta clave debería quedar respondida?</p>
+                        <div class="space-y-2" id="quiz15">
+                            <button onclick="checkAnswer(15, 'A')" class="quiz-option w-full text-left p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition">A) ¿Cuántas horas te tomó hacer el proyecto?</button>
+                            <button onclick="checkAnswer(15, 'B')" class="quiz-option w-full text-left p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition">B) ¿Qué calificación esperas obtener?</button>
+                            <button onclick="checkAnswer(15, 'C')" class="quiz-option w-full text-left p-3 bg-gray-700 rounded-lg hover:bg-gray-600 transition">C) ¿Cómo esta herramienta hace a la empresa más eficiente o rentable?</button>
+                        </div>
+                        <div id="feedback15" class="mt-3 p-2 rounded-lg text-white font-semibold text-center hidden"></div>
                     </div>
                 </div>
             </div>
-        </section>
-
-        <!-- Separator -->
-        <div class="w-full h-1 bg-gray-800 my-12"></div>
-
-        <!-- Fase 4: Evaluación y Pruebas (El Dashboard) -->
-        <section id="fase4" class="container mx-auto px-6 py-16">
-            <h2 class="text-4xl font-bold text-center mb-12"><span class="gradient-text">Fase 4:</span> El Dashboard Gerencial (Días 11-12)</h2>
-            <p class="text-center max-w-3xl mx-auto mb-10">Aquí es donde todo el trabajo cobra sentido. En la hoja `Dashboard`, transformaremos los datos en información visual y poderosa para la toma de decisiones.</p>
-            
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- KPIs -->
-                <div class="bg-gray-800 p-8 rounded-xl shadow-lg border border-gray-700">
-                    <h3 class="text-2xl font-bold sena-orange mb-4 flex items-center"><i data-lucide="gauge" class="mr-3"></i>Indicadores (KPIs)</h3>
-                    <p class="text-gray-400 mb-4">Son los "signos vitales" de la cartera. Usa fórmulas simples para mostrarlos.</p>
-                    <ul class="space-y-3">
-                        <li class="font-semibold">Total Cartera Por Cobrar: <code class="block text-sm font-mono mt-1">=SUMA(Tbl_Facturas[Saldo_Pendiente])</code></li>
-                        <li class="font-semibold text-red-400">Total Cartera Vencida: <code class="block text-sm font-mono mt-1">=SUMAR.SI(Tbl_Facturas[Estado]; "Vencida"; Tbl_Facturas[Saldo_Pendiente])</code></li>
-                        <li class="font-semibold">Facturas Vencidas: <code class="block text-sm font-mono mt-1">=CONTAR.SI(Tbl_Facturas[Estado]; "Vencida")</code></li>
-                    </ul>
-                </div>
-                <!-- Tablas Dinámicas -->
-                <div class="bg-gray-800 p-8 rounded-xl shadow-lg border border-gray-700">
-                    <h3 class="text-2xl font-bold sena-orange mb-4 flex items-center"><i data-lucide="table-2" class="mr-3"></i>Tablas Dinámicas</h3>
-                    <p class="text-gray-400 mb-4">Son la forma más rápida de resumir miles de datos. Crea al menos dos:</p>
-                    <ul class="list-disc list-inside space-y-2 text-gray-400">
-                        <li><strong>Cartera por Cliente:</strong> Para ver quiénes son los mayores deudores.</li>
-                        <li><strong>Resumen de Estados:</strong> Para ver cuántas facturas y cuánto dinero hay en cada estado (Pagada, Vencida, Pendiente).</li>
-                    </ul>
-                </div>
-                <!-- Gráficos -->
-                <div class="bg-gray-800 p-8 rounded-xl shadow-lg border border-gray-700">
-                     <h3 class="text-2xl font-bold sena-orange mb-4 flex items-center"><i data-lucide="pie-chart" class="mr-3"></i>Gráficos Visuales</h3>
-                    <p class="text-gray-400 mb-4">Una imagen vale más que mil números. Inserta gráficos basados en tus tablas dinámicas.</p>
-                     <ul class="list-disc list-inside space-y-2 text-gray-400">
-                        <li><strong>Gráfico de Barras:</strong> Top 5 Clientes Deudores.</li>
-                        <li><strong>Gráfico Circular:</strong> Distribución de la cartera por estado.</li>
-                    </ul>
-                </div>
-            </div>
-             <div class="mt-12">
-                <img src="https://placehold.co/1200x600/1f2937/ff6a00?text=Ejemplo+de+Dashboard+Final" alt="[Imagen de un Dashboard de Excel con KPIs, tablas dinámicas y gráficos]" class="rounded-lg shadow-xl mx-auto">
-             </div>
-        </section>
-
-        <!-- Separator -->
-        <div class="w-full h-1 bg-gray-800 my-12"></div>
-
-        <!-- Fase 5: Documentación y Entregables -->
-        <section id="fase5" class="container mx-auto px-6 py-16">
-            <h2 class="text-4xl font-bold text-center mb-12"><span class="gradient-text">Fase 5:</span> Documentación y Entregables (Días 13-14)</h2>
-            <p class="text-center max-w-3xl mx-auto mb-10">Un gran proyecto necesita una gran presentación. Prepara tus entregables para mostrar el valor de tu trabajo.</p>
-
-            <div class="grid md:grid-cols-2 gap-12">
-                <!-- Documento del Proyecto -->
-                <div class="bg-gray-800 p-8 rounded-xl shadow-lg border border-gray-700">
-                    <h3 class="text-2xl font-bold sena-orange mb-4 flex items-center"><i data-lucide="file-check-2" class="mr-3"></i>Documento del Proyecto (Word/PDF)</h3>
-                    <p class="text-gray-400 mb-6">Esta es la memoria técnica de tu sistema. Asegúrate de incluir:</p>
-                    <ul class="list-disc list-inside space-y-3">
-                        <li>Portada y Objetivos.</li>
-                        <li>Análisis y Diseño (explica tus tablas y por qué las hiciste así).</li>
-                        <li>Implementación (pantallazos de los formularios, las fórmulas clave).</li>
-                        <li>Resultados (el Dashboard final explicado).</li>
-                        <li>Conclusiones y el impacto en la empresa.</li>
-                    </ul>
-                </div>
-                <!-- Diapositivas -->
-                <div class="bg-gray-800 p-8 rounded-xl shadow-lg border border-gray-700">
-                    <h3 class="text-2xl font-bold sena-orange mb-4 flex items-center"><i data-lucide="presentation" class="mr-3"></i>Diapositivas de Presentación</h3>
-                    <p class="text-gray-400 mb-6">Tu presentación debe ser un resumen visual y de alto impacto. Sigue esta estructura:</p>
-                    <ul class="list-disc list-inside space-y-3">
-                        <li><strong>El Problema:</strong> ¿Cuánto dinero se perdía?</li>
-                        <li><strong>La Solución:</strong> Tu sistema SGCPF.</li>
-                        <li><strong>Demostración:</strong> Un pantallazo clave de las fórmulas funcionando.</li>
-                        <li><strong>El Dashboard:</strong> La vista gerencial.</li>
-                        <li><strong>El Impacto:</strong> Ahorro de tiempo, recuperación de dinero, etc.</li>
-                    </ul>
-                </div>
+            <div class="absolute bottom-10 flex space-x-4">
+                <a href="#fase5-2" class="bg-gray-700 text-white font-bold py-2 px-4 rounded-lg hover:bg-gray-600 transition duration-300">Anterior</a>
+                <a href="#fase6" class="bg-sena-orange text-white font-bold py-2 px-4 rounded-lg hover:bg-orange-700 transition duration-300">Siguiente</a>
             </div>
         </section>
-
-        <!-- Separator -->
-        <div class="w-full h-1 bg-gray-800 my-12"></div>
 
         <!-- Fase 6: Presentación Final -->
-        <section id="fase6" class="container mx-auto px-6 py-20 text-center">
-            <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">¡La Recta Final!</h2>
-            <h3 class="text-2xl md:text-3xl font-semibold gradient-text mb-8">Presentación de Resultados</h3>
-             <div class="bg-gray-800 inline-block p-6 rounded-xl shadow-2xl border border-gray-700 mb-10">
-                <p class="text-lg text-white">Fecha Límite</p>
-                <p class="text-3xl font-bold sena-orange">Domingo, 2 de Noviembre de 2025</p>
-             </div>
-            <p class="max-w-3xl mx-auto text-lg text-gray-400 mb-12">
-                Prepárate para mostrar tu proyecto. Enfócate en el **VALOR** que has creado, no solo en las funciones de Excel. Responde a la pregunta: <strong>¿Cómo esta herramienta ayuda a la empresa a ser más eficiente y rentable?</strong>
-            </p>
-            <div id="countdown" class="flex justify-center space-x-4 md:space-x-8 text-white">
-                <div class="bg-gray-700 p-4 rounded-lg w-24 text-center"><div id="days" class="text-4xl font-bold sena-orange">00</div><div class="text-sm">Días</div></div>
-                <div class="bg-gray-700 p-4 rounded-lg w-24 text-center"><div id="hours" class="text-4xl font-bold sena-orange">00</div><div class="text-sm">Horas</div></div>
-                <div class="bg-gray-700 p-4 rounded-lg w-24 text-center"><div id="minutes" class="text-4xl font-bold sena-orange">00</div><div class="text-sm">Minutos</div></div>
-                <div class="bg-gray-700 p-4 rounded-lg w-24 text-center"><div id="seconds" class="text-4xl font-bold sena-orange">00</div><div class="text-sm">Segundos</div></div>
+        <section id="fase6" class="slide text-center">
+             <div class="w-full max-w-4xl">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">¡La Recta Final!</h2>
+                <h3 class="text-2xl md:text-3xl font-semibold gradient-text mb-8">Presentación de Resultados</h3>
+                 <div class="bg-gray-800 inline-block p-6 rounded-xl shadow-2xl border border-gray-700 mb-10">
+                    <p class="text-lg text-white">Fecha Límite</p>
+                    <p class="text-3xl font-bold sena-orange">Domingo, 2 de Noviembre de 2025</p>
+                 </div>
+                <p class="max-w-3xl mx-auto text-lg text-gray-400 mb-12">
+                    Has llegado hasta aquí. ¡Felicidades! Ahora, demuestra el increíble valor que has creado.
+                    Enfócate en responder: <strong>¿Cómo esta herramienta ayuda a la empresa a ser más eficiente y rentable?</strong>
+                </p>
+                <div id="countdown" class="flex justify-center space-x-4 md:space-x-8 text-white">
+                    <div class="bg-gray-700 p-4 rounded-lg w-24 text-center"><div id="days" class="text-4xl font-bold sena-orange">00</div><div class="text-sm">Días</div></div>
+                    <div class="bg-gray-700 p-4 rounded-lg w-24 text-center"><div id="hours" class="text-4xl font-bold sena-orange">00</div><div class="text-sm">Horas</div></div>
+                    <div class="bg-gray-700 p-4 rounded-lg w-24 text-center"><div id="minutes" class="text-4xl font-bold sena-orange">00</div><div class="text-sm">Minutos</div></div>
+                    <div class="bg-gray-700 p-4 rounded-lg w-24 text-center"><div id="seconds" class="text-4xl font-bold sena-orange">00</div><div class="text-sm">Segundos</div></div>
+                </div>
+            </div>
+             <div class="absolute bottom-10 flex space-x-4">
+                <a href="#fase5-3" class="bg-gray-700 text-white font-bold py-2 px-4 rounded-lg hover:bg-gray-600 transition duration-300">Anterior</a>
             </div>
         </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="bg-gray-800 border-t border-gray-700 mt-20">
-        <div class="container mx-auto px-6 py-8 text-center text-gray-400">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Sena_Colombia_logo.svg/150px-Sena_Colombia_logo.svg.png" alt="Logo SENA" class="h-12 mx-auto mb-4">
+    <footer class="bg-gray-800 border-t border-gray-700" style="height: 74px;">
+        <div class="container mx-auto px-6 py-4 text-center text-gray-400 text-sm flex flex-col justify-center h-full">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Sena_Colombia_logo.svg/100px-Sena_Colombia_logo.svg.png" alt="Logo SENA" class="h-8 mx-auto mb-2">
             <p>Guía de Proyecto desarrollada para el Tecnólogo en Gestión Administrativa.</p>
-            <p>&copy; 2025 - Centro de Formación en Actividad Física y Cultura.</p>
         </div>
     </footer>
 
     <script>
-        // Init Lucide Icons
-        lucide.createIcons();
+        document.addEventListener('DOMContentLoaded', () => {
+            // Init Lucide Icons
+            lucide.createIcons();
 
-        // Active Nav Link on Scroll (Scrollspy)
-        const sections = document.querySelectorAll('section');
-        const navLinks = document.querySelectorAll('.nav-link');
+            const slides = document.querySelectorAll('.slide');
+            const navLinks = document.querySelectorAll('.nav-link');
+            let currentSlideIndex = 0;
 
-        window.addEventListener('scroll', () => {
-            let current = '';
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                if (pageYOffset >= sectionTop - 90) { // 90 is header height + offset
-                    current = section.getAttribute('id');
+            function updateNav(index) {
+                const currentSlideId = slides[index].id; 
+                const mainPhase = currentSlideId.split('-')[0]; 
+
+                navLinks.forEach(link => {
+                    const linkHref = link.getAttribute('href'); 
+                    const linkMainPhase = linkHref.substring(1).split('-')[0]; 
+                    
+                    link.classList.toggle('active', mainPhase === linkMainPhase);
+                });
+            }
+
+            function showSlide(index) {
+                if (index < 0 || index >= slides.length) return;
+                
+                slides.forEach((slide, i) => {
+                    slide.style.display = (i === index) ? 'flex' : 'none';
+                });
+                
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                
+                currentSlideIndex = index;
+                updateNav(index);
+            }
+            
+            document.body.addEventListener('click', (e) => {
+                const link = e.target.closest('a');
+                if (link && link.hash) {
+                    const targetId = link.hash.substring(1);
+                    const targetIndex = Array.from(slides).findIndex(slide => slide.id === targetId);
+                    if (targetIndex !== -1) {
+                        e.preventDefault();
+                        showSlide(targetIndex);
+                    }
                 }
             });
 
-            navLinks.forEach(link => {
-                link.classList.remove('active');
-                if (link.getAttribute('href') === `#${current}`) {
-                    link.classList.add('active');
+            window.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    showSlide(currentSlideIndex + 1);
+                } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    showSlide(currentSlideIndex - 1);
                 }
             });
+            
+            setTimeout(() => {
+                const initialHash = window.location.hash;
+                const targetIndex = initialHash ? Array.from(slides).findIndex(slide => slide.id === initialHash.substring(1)) : 0;
+                showSlide(targetIndex >= 0 ? targetIndex : 0);
+            }, 100);
+
+            const countdown = () => {
+                const countDate = new Date('November 2, 2025 23:59:59').getTime();
+                const now = new Date().getTime();
+                const gap = countDate - now;
+
+                if (gap < 0) {
+                     const countdownEl = document.getElementById('countdown');
+                     if(countdownEl) countdownEl.innerHTML = '<p class="text-2xl font-bold text-green-400">¡Tiempo Cumplido! ¡Éxitos en tu presentación!</p>';
+                     return;
+                }
+
+                const second = 1000, minute = second * 60, hour = minute * 60, day = hour * 24;
+                const textDay = Math.floor(gap / day);
+                const textHour = Math.floor((gap % day) / hour);
+                const textMinute = Math.floor((gap % hour) / minute);
+                const textSecond = Math.floor((gap % minute) / second);
+                
+                const daysEl = document.querySelector('#days');
+                const hoursEl = document.querySelector('#hours');
+                const minutesEl = document.querySelector('#minutes');
+                const secondsEl = document.querySelector('#seconds');
+                
+                if (daysEl) daysEl.innerText = textDay < 10 ? '0' + textDay : textDay;
+                if (hoursEl) hoursEl.innerText = textHour < 10 ? '0' + textHour : textHour;
+                if (minutesEl) minutesEl.innerText = textMinute < 10 ? '0' + textMinute : textMinute;
+                if (secondsEl) secondsEl.innerText = textSecond < 10 ? '0' + textSecond : textSecond;
+            };
+            setInterval(countdown, 1000);
+            countdown();
         });
 
-        // Countdown Timer
-        const countdown = () => {
-            const countDate = new Date('November 2, 2025 23:59:59').getTime();
-            const now = new Date().getTime();
-            const gap = countDate - now;
 
-            const second = 1000;
-            const minute = second * 60;
-            const hour = minute * 60;
-            const day = hour * 24;
-
-            const textDay = Math.floor(gap / day);
-            const textHour = Math.floor((gap % day) / hour);
-            const textMinute = Math.floor((gap % hour) / minute);
-            const textSecond = Math.floor((gap % minute) / second);
-
-            document.querySelector('#days').innerText = textDay < 10 ? '0' + textDay : textDay;
-            document.querySelector('#hours').innerText = textHour < 10 ? '0' + textHour : textHour;
-            document.querySelector('#minutes').innerText = textMinute < 10 ? '0' + textMinute : textMinute;
-            document.querySelector('#seconds').innerText = textSecond < 10 ? '0' + textSecond : textSecond;
+        const answers = { 
+            1: 'B', 2: 'A', 3: 'C', 
+            4: 'B', 5: 'B', 6: 'B',
+            7: 'B', 8: 'C', 9: 'A',
+            10: 'C', 11: 'B', 12: 'A',
+            13: 'B', 14: 'A', 15: 'C'
+        };
+        const feedbackMessages = {
+            1: { B: '¡Correcto! La base de todo gran sistema es entender profundamente el problema.', A: 'Incorrecto. Las fórmulas vienen después.', C: 'Incorrecto. El Dashboard es el resultado final.' },
+            2: { A: '¡Exacto! Una entidad es un concepto clave que agrupa datos relacionados.', B: 'Incorrecto. Una celda es solo un dato, no un grupo.', C: 'Incorrecto. Un gráfico visualiza los datos de una entidad.' },
+            3: { C: '¡Correcto! La planificación previene errores y asegura que la solución sea útil.', A: 'Incorrecto, al contrario, demuestra profesionalismo.', B: 'Incorrecto, es la inversión de tiempo más importante.' },
+            4: { B: '¡Exacto! Las Tablas se expanden solas, haciendo tu sistema robusto y fácil de actualizar.', A: 'Incorrecto. Su poder es funcional, no estético.', C: 'Incorrecto, pero las Tablas le dan superpoderes a tus datos.' },
+            5: { B: '¡Correcto! Separar los datos de la interfaz es una práctica fundamental para la organización y seguridad.', A: 'Incorrecto. El color es un detalle menor.', C: 'Incorrecto. Aunque es bueno, no es la regla de oro del diseño.' },
+            6: { B: '¡Correcto! Este proyecto se centra en clientes y cobranza, no en proveedores.', A: 'Incorrecto, el Dashboard es una parte esencial.', C: 'Incorrecto, es una de las bases de datos principales.' },
+            7: { B: '¡Correcto! Esta es la fórmula mágica que resuelve el problema de los pagos parciales.', A: 'Incorrecto. Esta fórmula es específica para una sola factura.', C: 'Incorrecto. Para eso usaríamos otra fórmula.' },
+            8: { C: '¡Así es! Las macros protegen la integridad de los datos en las bases de datos.', A: 'Incorrecto, el tamaño no se ve afectado significativamente.', B: 'Incorrecto, el objetivo es simplificarlo.' },
+            9: { A: '¡Correcto! Compara la fecha actual con la de vencimiento para determinar si una factura está atrasada.', B: 'Incorrecto, no verifica si se ha realizado un pago.', C: 'Incorrecto, verifica si la fecha ya pasó, no si es futura.' },
+            10: { C: '¡Perfecto! El Dashboard convierte una "sábana" de datos en inteligencia de negocios.', A: 'Incorrecto. Su función es estratégica, no decorativa.', B: 'Incorrecto. El registro se hace en los formularios.' },
+            11: { B: '¡Correcto! Los KPIs son los signos vitales de tu área de negocio, como la "Cartera Vencida".', A: 'Incorrecto. Un KPI es un número, no un tipo de gráfico.', C: 'Incorrecto. Un KPI es un objetivo a medir.' },
+            12: { A: '¡Exacto! Las Tablas Dinámicas son la herramienta más potente y rápida de Excel para resumir y clasificar datos.', B: 'Incorrecto. BUSCARV sirve para traer un dato, no para crear un ranking.', C: 'Incorrecto. El formato condicional resalta celdas, pero no resume datos.' },
+            13: { B: '¡Así es! Un tecnólogo crea valor. Tu presentación debe demostrar el impacto real.', A: 'Incorrecto. Nadie quiere ver los datos crudos, quieren ver los resultados.', C: 'Incorrecto. El "cómo" es menos importante que el "qué" lograste.' },
+            14: { A: '¡Correcto! El documento es para el detalle técnico, las diapositivas para la comunicación efectiva y rápida.', B: 'Incorrecto, ambos son necesarios y tienen propósitos distintos.', C: 'Incorrecto, aunque las herramientas son comunes, su propósito define el contenido.' },
+            15: { C: '¡Exacto! Esta pregunta resume el propósito de tu proyecto y demuestra su valor para la empresa.', A: 'Incorrecto, el tiempo invertido no es el foco del valor generado.', B: 'Incorrecto, la evaluación es una consecuencia, no el objetivo de la presentación.' }
         };
 
-        setInterval(countdown, 1000);
-        countdown(); // Initial call
+        function checkAnswer(quizId, selectedOption) {
+            const feedbackEl = document.getElementById(`feedback${quizId}`);
+            const quizOptions = document.querySelectorAll(`#quiz${quizId} .quiz-option`);
+            
+            quizOptions.forEach(option => {
+                option.disabled = true;
+                option.classList.remove('hover:bg-gray-600');
+            });
+            
+            const isCorrect = answers[quizId] === selectedOption;
+            feedbackEl.textContent = feedbackMessages[quizId][selectedOption];
+            
+            feedbackEl.classList.remove('hidden');
+            if (isCorrect) {
+                feedbackEl.classList.add('bg-green-600');
+            } else {
+                feedbackEl.classList.add('bg-red-600');
+            }
+        }
     </script>
 
 </body>
 </html>
+
